@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysian Conveyancing Practice — Revision App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50:'#f0f3f9', 100:'#dce3f0', 200:'#b9c7e1', 300:'#8da4cc', 400:'#6180b4', 500:'#3d6199', 600:'#2e4d7d', 700:'#233d65', 800:'#1e3354', 900:'#0f1b2d' },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        details > summary { cursor: pointer; list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details > summary::before { content: '▶'; display: inline-block; margin-right: .6rem; transition: transform .2s; font-size: .75rem; }
+        details[open] > summary::before { transform: rotate(90deg); }
+        .mermaid-wrapper { overflow-x: auto; }
+        .mermaid svg { max-width: 100%; height: auto; }
+        .sidebar-link { transition: all .15s; }
+        .sidebar-link:hover { background: rgba(245,158,11,.15); color: #d97706; }
+        .memorize-box { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #f59e0b; }
+        .authority-box { background: linear-gradient(135deg, #f0f3f9, #dce3f0); border-left: 4px solid #334155; }
+        .risk-box { background: linear-gradient(135deg, #fef2f2, #fee2e2); border-left: 4px solid #ef4444; }
+        .section-card { border: 1px solid #e2e8f0; border-radius: .75rem; }
+        .section-card > summary { border-radius: .75rem; }
+        .section-card[open] > summary { border-radius: .75rem .75rem 0 0; border-bottom: 1px solid #e2e8f0; }
+        @media (max-width: 1024px) { .sidebar-nav { display: none; } .main-content { margin-left: 0 !important; } }
+        .grid-content { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 768px) { .grid-content { grid-template-columns: 1fr 1fr; } }
+        pre.mermaid { background: transparent !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  STICKY SIDEBAR NAVIGATION                                          -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<nav class="sidebar-nav fixed top-0 left-0 w-60 h-screen bg-slate-900 text-slate-200 overflow-y-auto z-50 shadow-xl">
+    <div class="px-4 py-5 border-b border-slate-700">
+        <h1 class="text-amber-400 font-bold text-sm tracking-wide uppercase">Conveyancing</h1>
+        <p class="text-[11px] text-slate-400 mt-1">Malaysia · Revision App</p>
+    </div>
+    <ul class="text-[13px] py-2 space-y-[2px]">
+        <li><a href="#s1" class="sidebar-link block px-4 py-2 rounded-r-lg">1.0 Intro &amp; Duty of Care</a></li>
+        <li><a href="#s2" class="sidebar-link block px-4 py-2 rounded-r-lg">2.0 Limitations on Authority</a></li>
+        <li><a href="#s3" class="sidebar-link block px-4 py-2 rounded-r-lg">3.0 Bar Council Rulings</a></li>
+        <li><a href="#s4" class="sidebar-link block px-4 py-2 rounded-r-lg">4.0 AMLA Obligations</a></li>
+        <li><a href="#s5" class="sidebar-link block px-4 py-2 rounded-r-lg">5.0 Stakeholder Duties</a></li>
+        <li><a href="#s6" class="sidebar-link block px-4 py-2 rounded-r-lg">6.0 Fraud &amp; Liability</a></li>
+        <li><a href="#s7" class="sidebar-link block px-4 py-2 rounded-r-lg">7.0 SPA Process</a></li>
+        <li><a href="#s8" class="sidebar-link block px-4 py-2 rounded-r-lg">8.0 GST &amp; Property</a></li>
+        <li><a href="#s9" class="sidebar-link block px-4 py-2 rounded-r-lg">9.0 Personal Representatives</a></li>
+        <li><a href="#s10" class="sidebar-link block px-4 py-2 rounded-r-lg">10.0 Non-Citizen Purchasers</a></li>
+        <li><a href="#s11" class="sidebar-link block px-4 py-2 rounded-r-lg">11.0 EPU Approval</a></li>
+        <li><a href="#s12" class="sidebar-link block px-4 py-2 rounded-r-lg">12.0 Bankruptcy &amp; Winding Up</a></li>
+        <li><a href="#s13" class="sidebar-link block px-4 py-2 rounded-r-lg">13.0 Drafting SPA</a></li>
+        <li><a href="#s14" class="sidebar-link block px-4 py-2 rounded-r-lg">14.0 Execution of Docs</a></li>
+        <li><a href="#s15" class="sidebar-link block px-4 py-2 rounded-r-lg">15.0 Registration &amp; Post</a></li>
+        <li class="border-t border-slate-700 mt-2 pt-2"><a href="#s16" class="sidebar-link block px-4 py-2 rounded-r-lg text-amber-400 font-semibold">16.0 Master Summaries</a></li>
+    </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  MAIN CONTENT                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<main class="main-content ml-60" style="width:calc(100% - 15rem);">
+
+    <!-- HERO -->
+    <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-12 px-8">
+        <div class="max-w-7xl mx-auto">
+            <p class="text-amber-400 font-semibold text-sm tracking-widest uppercase mb-2">Comprehensive Revision Guide</p>
+            <h1 class="text-3xl md:text-4xl font-bold leading-tight">Malaysian Conveyancing Practice</h1>
+            <p class="mt-3 text-slate-300 max-w-3xl text-sm leading-relaxed">15 structured sections covering every topic from Solicitor's Duty of Care to Registration &amp; Post-Completion. Includes flowcharts, case authorities, and exam-focused memorisation notes.</p>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 1  –  INTRODUCTION & DUTY OF CARE              -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s1" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">1.0 &nbsp;Introduction to Conveyancing &amp; Solicitor's Duty of Care</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<!-- 1.1 -->
+<div>
+<h3 class="font-bold text-slate-800 mb-2">1.1 Definition of Conveyancing</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Conveyancing is the <strong>legal process of transferring ownership</strong> of property or land from one party to another. It involves legal and administrative work — verifying property titles, drafting and executing Sale &amp; Purchase Agreements — to ensure a smooth and legally sound transfer of property rights.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Conveyancing is the transfer of legal ownership of property.</div>
+</div>
+
+<!-- 1.2 -->
+<div>
+<h3 class="font-bold text-slate-800 mb-2">1.2 Indefeasibility of Title</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>Deferred indefeasibility</strong> protects subsequent bona fide purchasers for value. A title obtained through fraud is defeasible, but a subsequent innocent purchaser acquires indefeasible title.</p>
+<div class="authority-box rounded-lg p-3 mt-3 text-sm"><strong>⚖️ Authority:</strong> Section 340 NLC; <em>Tan Ying Hong v Tan Sian San</em> [2010] 2 MLJ 1; <em>Rajamani</em> [2016] 4 CLJ 510 (FC reversed CA, affirming deferred indefeasibility).</div>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Deferred indefeasibility protects subsequent bona fide purchasers.</div>
+</div>
+</div>
+
+<!-- 1.3 -->
+<h3 class="font-bold text-slate-800 mb-2">1.3 Duty of Care Principles</h3>
+<div class="grid-content">
+<div>
+<p class="text-sm text-slate-700 leading-relaxed">A solicitor owes a duty of care to exercise <strong>reasonable care and skill</strong>. Liability arises when a solicitor fails to follow accepted safety procedures, ignores warning signs, or fails to warn of risks. The duty exists concurrently in <strong>contract and tort</strong>.</p>
+<div class="authority-box rounded-lg p-3 mt-3 text-sm"><strong>⚖️</strong> <em>Swamy v Matthews</em> [1968] 1 MLJ 138 — reasonable degree of care &amp; skill.<br><em>Midland Bank Trust v Hett Stubbs</em> [1979] Ch 384 — concurrent duties in contract &amp; tort.</div>
+</div>
+<div>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>Three-Fold Test</strong> (Caparo): (1) Foreseeability, (2) Proximity, (3) Fair, just &amp; reasonable. A solicitor's duty is generally limited to their <strong>client</strong> — not to non-clients, unless voluntary assumption of duty &amp; reasonable reliance (<em>Pushpaleela</em> [2019] 2 AMR 442).</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Three-fold test: Foreseeability + Proximity + Fair, Just &amp; Reasonable.</div>
+</div>
+</div>
+
+<!-- 1.4 -->
+<h3 class="font-bold text-slate-800 mb-2">1.4 Key Case Law</h3>
+<div class="grid-content">
+<div class="authority-box rounded-lg p-3 text-sm">
+<strong>⚖️ Neogh Soo Oh v G. Rethinasamy</strong> (1984) 1 MLJ 126<br>Solicitor liable in tort &amp; contract for failing to conduct land-office search (government acquisition). Must use reasonable care of a normally competent practitioner.
+</div>
+<div class="authority-box rounded-lg p-3 text-sm">
+<strong>⚖️ Ngan Siong Hing v RHB Bank</strong> [2014] 2 MLJ 449<br>Duty to conduct proper &amp; timely searches — judged by <strong>contemporary practice</strong> ("practice in vogue"), not perfect hindsight.
+</div>
+</div>
+
+<!-- VISUAL SUMMARY -->
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Duty of Care Framework</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    A["Solicitor Engaged"] --> B{"Does Solicitor-Client\nRelationship Exist?"}
+    B -- Yes --> C["Duty of Care Owed\n(Swamy v Matthews)"]
+    C --> D["Standard: Reasonable Care & Skill"]
+    D --> E["Concurrent Liability\nin Contract & Tort\n(Midland Bank)"]
+    B -- No --> F{"Voluntary Assumption\nof Duty?"}
+    F -- Yes --> G["Duty May Extend\nto Non-Client\n(Pushpaleela exception)"]
+    F -- No --> H["No Duty to\nNon-Client\n(Pushpaleela)"]
+    D --> I["Three-Fold Test\n(Caparo)"]
+    I --> I1["1. Foreseeability"]
+    I --> I2["2. Proximity"]
+    I --> I3["3. Fair, Just & Reasonable"]
+    style A fill:#1e3a5f,color:#fff
+    style C fill:#f59e0b,color:#000
+    style H fill:#ef4444,color:#fff
+    style G fill:#22c55e,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 2  –  LIMITATIONS ON AUTHORITY                 -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s2" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">2.0 &nbsp;Limitations on Counsel's Authority to Act</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">2.1 S.84 Legal Profession Act 1976</h3>
+<p class="text-sm text-slate-700 leading-relaxed">A solicitor acting for a <strong>housing developer</strong> in the sale of immovable property <strong>cannot act for the purchaser</strong> in the same transaction. Neither the solicitor nor any member of their firm may do so.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> S.84 LPA 1976 — Solicitor for developer CANNOT act for purchaser in same transaction.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">2.2 Order 7(1) Solicitors Remuneration Order 2023</h3>
+<p class="text-sm text-slate-700 leading-relaxed">No solicitor shall act for <strong>more than one party</strong> in a single transaction. This applies to <strong>all conveyancing transactions</strong>, not just housing development. Creates inherent conflict of interest.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Order 7(1) SRO 2023 — NO solicitor shall act for MORE THAN ONE PARTY in a single transaction.</div>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">2.3 Lee Chong Fah v Soo Man Yoh</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Court held it is <strong>undesirable</strong> for the same solicitor to act for both vendor and purchaser. Where this occurs, the solicitor must explain all terms, ensure understanding, and ensure no party has unfair advantage.</p>
+<div class="authority-box rounded-lg p-3 mt-3 text-sm"><strong>⚖️ Authority:</strong> <em>Lee Chong Fah v Soo Man Yoh</em> — Undesirable for same solicitor; must ensure FAIRNESS &amp; NO UNFAIR ADVANTAGE.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">2.4 Vendor Not Hiring Solicitor</h3>
+<p class="text-sm text-slate-700 leading-relaxed">If vendor chooses not to engage own solicitor, a <strong>specific clause</strong> must be inserted in the SPA: vendor confirms non-engagement, purchaser's solicitor attests execution, acts as stakeholder, and vendor agrees to render best assistance.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Vendor not hiring solicitor = MUST have express clause in SPA + Purchaser's solicitor acts as stakeholder.</div>
+</div>
+</div>
+
+<!-- Summary Table -->
+<div class="overflow-x-auto mt-4">
+<table class="w-full text-sm border border-slate-200 rounded-lg">
+<thead class="bg-slate-800 text-white"><tr><th class="px-3 py-2 text-left">Limitation</th><th class="px-3 py-2 text-left">Source</th><th class="px-3 py-2 text-left">Scope</th><th class="px-3 py-2 text-left">Key Principle</th></tr></thead>
+<tbody class="divide-y divide-slate-200">
+<tr class="bg-white"><td class="px-3 py-2 font-medium">S.84 LPA 1976</td><td class="px-3 py-2">Statute</td><td class="px-3 py-2">Housing Dev.</td><td class="px-3 py-2">Solicitor for developer CANNOT act for purchaser</td></tr>
+<tr class="bg-slate-50"><td class="px-3 py-2 font-medium">Order 7(1) SRO 2023</td><td class="px-3 py-2">Professional</td><td class="px-3 py-2">All Transactions</td><td class="px-3 py-2">NO solicitor for MORE THAN ONE PARTY</td></tr>
+<tr class="bg-white"><td class="px-3 py-2 font-medium">Lee Chong Fah</td><td class="px-3 py-2">Case Law</td><td class="px-3 py-2">All Transactions</td><td class="px-3 py-2">Undesirable; must ensure FAIRNESS</td></tr>
+<tr class="bg-slate-50"><td class="px-3 py-2 font-medium">Vendor No Solicitor</td><td class="px-3 py-2">Practice</td><td class="px-3 py-2">Private Sales</td><td class="px-3 py-2">Express clause required in SPA</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- VISUAL SUMMARY -->
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Conflict of Interest Rules</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    START["Solicitor Instructed\nin Property Transaction"] --> Q1{"Is it a Housing\nDevelopment Transaction?"}
+    Q1 -- Yes --> Q2{"Does solicitor act\nfor Developer?"}
+    Q2 -- Yes --> BLOCK["❌ CANNOT act for\nPurchaser\n(S.84 LPA 1976)"]
+    Q2 -- No --> OK1["✅ Can act for Purchaser"]
+    Q1 -- No --> Q3{"Does solicitor already\nact for another party?"}
+    Q3 -- Yes --> BLOCK2["❌ CANNOT act\n(Order 7(1) SRO 2023)"]
+    Q3 -- No --> Q4{"Does Vendor\nhire own solicitor?"}
+    Q4 -- Yes --> OK2["✅ Each party has\nown solicitor"]
+    Q4 -- No --> CLAUSE["⚠️ Insert Express Clause\nin SPA\n+ Act as Stakeholder"]
+    style BLOCK fill:#ef4444,color:#fff
+    style BLOCK2 fill:#ef4444,color:#fff
+    style OK1 fill:#22c55e,color:#fff
+    style OK2 fill:#22c55e,color:#fff
+    style CLAUSE fill:#f59e0b,color:#000
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 3  –  BAR COUNCIL RULINGS                      -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s3" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">3.0 &nbsp;Bar Council Conveyancing Practice Rulings</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">3.1 Rule 16: SPA Preparation</h3>
+<p class="text-sm text-slate-700 leading-relaxed">The <strong>Vendor's Solicitor</strong> shall prepare and supply the SPA unless otherwise mutually agreed. The solicitor preparing the SPA <strong>shall not charge</strong> a fee for merely supplying it.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Vendor's solicitor prepares SPA — cannot charge for supply.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">3.2 Rule 17: No Additional Charges</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Solicitors <strong>shall not charge additional fees</strong> for preparing the SPA. The <strong>scale fee</strong> under the Solicitors' Remuneration Order already includes this cost.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Scale fee covers SPA preparation — no additional charges for drafting.</div>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">3.3 Double Bona Fide Requirement (Kamarulzaman)</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><em>Kamarulzaman bin Omar v Yakub bin Husin</em> [2014] 2 MLJ 768 (FC) imposed an additional requirement under S.340(3) NLC: <strong>both the immediate and subsequent purchasers</strong> must be bona fide for the subsequent purchaser to gain indefeasibility.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Double bona fide — BOTH immediate &amp; subsequent purchasers must be bona fide for S.340(3) NLC protection.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">3.4 Power of Attorney Verification</h3>
+<p class="text-sm text-slate-700 leading-relaxed">PA must be (1) executed &amp; authenticated per PA Act 1949, (2) registered at High Court, (3) grant specific powers for the transaction, and (4) not revoked or expired. S.311 NLC empowers Registrar to require statutory declarations.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> PA must be validly executed, authenticated, registered, unrevoked, and grant specific powers.</div>
+</div>
+</div>
+
+<div>
+<h3 class="font-bold text-slate-800 mb-2">3.5 Vendor Not Hiring Solicitor</h3>
+<p class="text-sm text-slate-700 leading-relaxed">The purchaser's solicitor <strong>cannot act for both parties</strong> due to conflict of interest (Rule 6 LP Rules 1978). Must obtain written acknowledgement from vendor confirming decision &amp; understanding of risks.</p>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Bar Council Rules &amp; Double Bona Fide</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart LR
+    subgraph Rules["Bar Council Rulings"]
+        R16["Rule 16\nVendor's solicitor\nprepares SPA"]
+        R17["Rule 17\nNo extra fees\n(Scale fee covers SPA)"]
+        PA["PA Verification\nExecuted + Registered\n+ Specific Powers"]
+    end
+    subgraph BF["Double Bona Fide (Kamarulzaman)"]
+        A["Fraudster obtains\ntitle"] --> B["Sells to B\n(BFP?)"]
+        B --> C["Sells to C\n(BFP?)"]
+        C --> D{"Both B & C\nbona fide?"}
+        D -- Yes --> E["✅ C gets\nindefeasible title"]
+        D -- No --> F["❌ C's title\ndefeasible"]
+    end
+    style E fill:#22c55e,color:#fff
+    style F fill:#ef4444,color:#fff
+    style R16 fill:#f59e0b,color:#000
+    style R17 fill:#f59e0b,color:#000
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 4  –  AMLA                                     -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s4" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">4.0 &nbsp;Anti-Money Laundering &amp; Reporting Obligations (AMLA)</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">4.1 Reporting Institution (S.3(1) AMLA 2001)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">A "reporting institution" is any person who carries on activities listed in the <strong>First Schedule</strong>. Advocates &amp; solicitors are <strong>explicitly included</strong> (Paragraph 15, First Schedule).</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Advocates &amp; solicitors ARE reporting institutions under AMLA.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">4.2 Reporting Requirements (S.14(1))</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Must <strong>promptly report</strong> to Bank Negara Malaysia any transaction: (a) exceeding specified amount, and (b) where there are <strong>reasonable grounds</strong> to suspect proceeds of unlawful activity.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Must promptly report suspicious transactions to BNM.</div>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">4.3 Suspicious Transaction Reporting (STR)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Suspicion must be based on <strong>objective factors</strong>, not mere conjecture. Persons making reports in good faith are <strong>protected</strong> from civil/criminal liability (S.14A AMLA).</p>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">4.4 No Tipping-Off (S.15 AMLA)</h3>
+<div class="risk-box rounded-lg p-3 text-sm"><strong>⚠️ CRITICAL RISK:</strong> Reporting institutions are <strong>prohibited</strong> from disclosing to the client or any third party that an STR has been made. Breach of the "no tipping-off" rule is a <strong>criminal offence</strong>.</div>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> No tipping-off rule is critical — NEVER disclose that STR has been filed.</div>
+</div>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — AMLA Reporting Flow</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    A["Transaction Received\nby Law Firm"] --> B{"Exceeds BNM\nThreshold?"}
+    B -- Yes --> C{"Reasonable Grounds\nto Suspect?"}
+    B -- No --> C
+    C -- Yes --> D["File STR with\nBank Negara Malaysia\n(S.14(1) AMLA)"]
+    C -- No --> E["No Reporting\nRequired"]
+    D --> F["⛔ NO TIPPING-OFF\n(S.15 AMLA)"]
+    D --> G["Reporter Protected\n(S.14A AMLA)"]
+    F --> H["Do NOT tell client\nDo NOT tell third party"]
+    style D fill:#ef4444,color:#fff
+    style F fill:#dc2626,color:#fff
+    style G fill:#22c55e,color:#fff
+    style E fill:#94a3b8,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 5  –  STAKEHOLDER DUTIES                       -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s5" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">5.0 &nbsp;Stakeholder Duties &amp; Rules</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">5.1 Rule 14.10(1) — Interest on Stakeholder Monies</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Solicitor must <strong>pay interest</strong> on monies held as stakeholder to the person entitled to receive the stake money, unless agreement to the contrary.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Must pay interest on stakeholder monies unless otherwise agreed.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">5.2 Rule 14.10(2) — Stakeholder Fee</h3>
+<p class="text-sm text-slate-700 leading-relaxed">A solicitor is entitled to charge a <strong>reasonable fee</strong> for acting as stakeholder. The fee must be fair and justifiable.</p>
+</div>
+</div>
+
+<div>
+<h3 class="font-bold text-slate-800 mb-2">5.3 Rule 14.10(3) — Strict Adherence</h3>
+<p class="text-sm text-slate-700 leading-relaxed">A stakeholder must <strong>strictly adhere</strong> to the precise terms. Cannot release, use, or deal with stakeholder assets except in accordance with the terms. Any deviation requires <strong>express written consent</strong> from all parties.</p>
+<div class="risk-box rounded-lg p-3 mt-3 text-sm"><strong>⚠️ RISK:</strong> Breach of stakeholding terms leads to <strong>personal liability</strong>. In <em>Lai Kee Peng v Tay Hup Lian</em> [2016] 4 CLJ 1, the court equated a stakeholder to a <strong>trustee</strong> — even relying on an interim court order that is later overturned can create liability.</div>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Stakeholder = Trustee. Terms are absolute — no deviation without express written consent of ALL parties.</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">5.4 Regulation 11(2) HD Regulations 1989</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Prohibits collection of <strong>any payment before signing the SPA</strong> unless expressly prescribed by the contract of sale.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> No pre-SPA payments unless expressly prescribed by contract.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">5.5 Retention Sum Rules</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Typically 5% of purchase price held for defect liability period (usually 24 months). Released only after expiry &amp; satisfactory rectification. Governed by HDA Schedules G &amp; H.</p>
+</div>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Stakeholder Duties &amp; Rules</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    S["Solicitor as Stakeholder\n(Fiduciary = Trustee)"] --> R1["Rule 14.10(1)\nPay Interest to\nEntitled Party"]
+    S --> R2["Rule 14.10(2)\nCharge Reasonable Fee"]
+    S --> R3["Rule 14.10(3)\nStrict Adherence\nto Terms"]
+    R3 --> DEV{"Any Deviation?"}
+    DEV -- "Without Consent" --> LIA["⚠️ Personal Liability\n(Lai Kee Peng)"]
+    DEV -- "With Written Consent\nof ALL Parties" --> OK["✅ Permitted"]
+    S --> RET["Retention Sum (5%)\n24-month defect\nliability period"]
+    RET --> REL{"Defects Rectified\n& Period Expired?"}
+    REL -- Yes --> PAY["Release to Developer"]
+    REL -- No --> HOLD["Continue Holding"]
+    style LIA fill:#ef4444,color:#fff
+    style OK fill:#22c55e,color:#fff
+    style S fill:#1e3a5f,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 6  –  FRAUD & LIABILITY                        -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s6" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">6.0 &nbsp;Fraudulent Transactions &amp; Solicitor Liability</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">6.1 Impersonation Fraud</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Fraudsters use forged ID/documents to pose as legitimate owners. Solicitors must exercise <strong>extreme vigilance</strong> — go beyond superficial checks to confirm true identity.</p>
+<div class="risk-box rounded-lg p-3 mt-3 text-sm"><strong>⚠️ FRAUD RISK:</strong> Failure to detect impersonation leads to significant losses for innocent parties AND professional liability for the solicitor.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">6.2 Breach of Warranty of Authority</h3>
+<p class="text-sm text-slate-700 leading-relaxed">A solicitor <strong>implicitly warrants</strong> authority to act for their client. This is <strong>strict liability</strong> — good faith is NOT a defence if the client lacks actual authority.</p>
+<div class="authority-box rounded-lg p-3 mt-3 text-sm"><strong>⚖️</strong> <em>Yonge v Toynbee</em> [1908-10] All ER 204 — established strict liability for breach of warranty of authority.</div>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Warranty of authority = STRICT LIABILITY. Good faith is NO defence.</div>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">6.3 Breach of Stakeholder Duties</h3>
+<div class="authority-box rounded-lg p-3 text-sm"><strong>⚖️ G Balan Govindasamy v Lee Moi Moi</strong> [2017] 8 CLJ 530<br>Solicitor acting for bogus vendor held liable for BOTH breach of warranty of authority AND breach of stakeholder duties for releasing funds to impersonator.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">6.4 Extended Duty of Care</h3>
+<div class="authority-box rounded-lg p-3 text-sm"><strong>⚖️ Lau Teck Seng v SK Song</strong> [1995] 2 CLJ 425<br>Solicitor acting for vendor <strong>also owed duty of care to purchaser</strong> against fraudulent vendors. Duty extends to foreseeable third parties.</div>
+</div>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Fraud Liability Framework</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    FRAUD["🔴 Impersonation\nFraud Occurs"] --> SOL["Solicitor Acts\nfor Bogus Vendor"]
+    SOL --> L1["Breach of Warranty\nof Authority\n(Yonge v Toynbee)\nSTRICT LIABILITY"]
+    SOL --> L2["Breach of\nStakeholder Duties\n(G Balan)"]
+    SOL --> L3["Negligence —\nDuty to Purchaser\n(Lau Teck Seng)"]
+    L1 --> DMG["💰 Personal\nLiability for Losses"]
+    L2 --> DMG
+    L3 --> DMG
+    PREV["✅ PREVENTION"] --> P1["Verify Identity\nBeyond Superficial"]
+    PREV --> P2["Conduct Proper\nSearches"]
+    PREV --> P3["Strict Stakeholder\nCompliance"]
+    style FRAUD fill:#ef4444,color:#fff
+    style DMG fill:#dc2626,color:#fff
+    style PREV fill:#22c55e,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 7  –  SPA PROCESS                              -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s7" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">7.0 &nbsp;Sale &amp; Purchase Process — Vendor &amp; Purchaser Duties</summary>
+<div class="px-6 py-6 space-y-6">
+
+<h3 class="font-bold text-slate-800 mb-2">7.1 Vendor's Duties</h3>
+<div class="grid-content">
+<div>
+<p class="text-sm font-semibold text-slate-700">Give Good Title</p>
+<p class="text-sm text-slate-600">Must transfer good &amp; marketable title free from encumbrances (S.21 NLC). Must have legal capacity to sell.</p>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Give Vacant Possession</p>
+<p class="text-sm text-slate-600">Property empty &amp; free from occupants on completion date (S.26(1) Specific Relief Act 1950).</p>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Discharge Charges</p>
+<p class="text-sm text-slate-600">Redeem loans, pay quit rent/assessment, execute transfer documents (S.56 Contracts Act 1950).</p>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">File CKHT Forms</p>
+<p class="text-sm text-slate-600">File CKHT 1 &amp; 1A for RPGT (check exemption under Schedule 3 Para 9 RPGT Act 1976).</p>
+</div>
+</div>
+
+<h3 class="font-bold text-slate-800 mb-2 mt-6">7.2 Purchaser's Duties</h3>
+<div class="grid-content">
+<div>
+<p class="text-sm font-semibold text-slate-700">Pay Purchase Price</p>
+<p class="text-sm text-slate-600">10% deposit on signing + 90% balance on completion. Late payment attracts ~10% p.a. interest.</p>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Accept Transfer &amp; Pay Fees</p>
+<p class="text-sm text-slate-600">Bear stamp duty, registration fees, legal fees (Stamp Act 1949).</p>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Conduct Searches</p>
+<p class="text-sm text-slate-600">Title search, bankruptcy search on vendor, lodge private caveat.</p>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Register Change of Name</p>
+<p class="text-sm text-slate-600">Within 3 months with local authority (S.160 Local Government Act 1976).</p>
+</div>
+</div>
+
+<!-- Stamp Duty Exemption -->
+<div class="memorize-box rounded-lg p-4 mt-4 text-sm">
+<strong>📌 MEMORIZE — Key Exemptions:</strong><br>
+• PR1MA: 100% stamp duty exemption for property above RM300,000 (2012-2016).<br>
+• RPGT Exemption: Disposal of one private residence once in lifetime (Schedule 3 Para 9 RPGT Act 1976).
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — SPA Timeline &amp; Duties</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart LR
+    subgraph PRE["Pre-Contract"]
+        V1["Vendor: Particulars\nCheck occupation\nConfirm price"]
+        P1["Purchaser: Check\nforeigner/bankrupt\nArrange loan"]
+    end
+    subgraph CON["Contract Stage"]
+        V2["Vendor: Prepare SPA\nCheck redemption\nDischarge charge"]
+        P2["Purchaser: Title search\nBankruptcy search\nReview SPA\nLodge caveat\nPay 10% deposit"]
+    end
+    subgraph COMP["Completion"]
+        V3["Vendor: Deliver VP\nExecute transfer\nFile CKHT 1/1A"]
+        P3["Purchaser: Pay 90%\nStamp transfer\nPresent for registration"]
+    end
+    subgraph POST["Post-Completion"]
+        V4["Vendor: Receive payment\nDischarge of charge"]
+        P4["Purchaser: Register as\nproprietor\nChange name at\nlocal authority (3 mths)"]
+    end
+    PRE --> CON --> COMP --> POST
+    style PRE fill:#dbeafe,color:#1e3a5f
+    style CON fill:#fef3c7,color:#92400e
+    style COMP fill:#d1fae5,color:#065f46
+    style POST fill:#ede9fe,color:#5b21b6
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 8  –  GST                                      -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s8" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">8.0 &nbsp;GST Application &amp; Property Transactions</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">8.1 Definition &amp; Exemptions</h3>
+<p class="text-sm text-slate-700 leading-relaxed">GST is a consumption tax on <strong>taxable supplies</strong> by a taxable person in the course of business in Malaysia (S.9(2) GST Act 2014). Exempt supplies: Residential property, agricultural property, burial ground, playground, religious property.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Residential property is EXEMPT from GST. Commercial property is standard-rated (6%).</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">8.2 Registration Threshold</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Mandatory registration when <strong>annual turnover of taxable supplies exceeds RM500,000</strong>. Each business entity (sole prop, partnership, company) is a separate GST entity. Voluntary registration requires minimum 2-year commitment.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> RM500,000 annual turnover threshold triggers mandatory GST registration.</div>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">8.3 GST for Rental</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>Residential rental:</strong> Always exempt regardless of registration status.<br><strong>Commercial rental:</strong> Subject to 6% GST if landlord is GST-registered &amp; meets threshold.</p>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">8.4 Time of Tax Point</h3>
+<p class="text-sm text-slate-700 leading-relaxed">GST becomes due at the <strong>earliest of:</strong> (1) Date of delivery of vacant possession, (2) Date payment received, (3) Date title transfer effected.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Earliest of VP delivery, payment receipt, or title transfer = tax point.</div>
+</div>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — GST on Property</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    PROP["Property Transaction"] --> TYPE{"Property Type?"}
+    TYPE -- Residential --> EX["EXEMPT from GST\n(Sale & Rental)"]
+    TYPE -- Commercial --> REG{"Is Supplier\nGST-Registered?\n(>RM500k turnover)"}
+    REG -- Yes --> TAX["6% GST Charged\n(Standard-Rated)"]
+    REG -- No --> NOCHARGE["No GST Charged\n(Below threshold)"]
+    TAX --> TP["Time of Tax Point:\nEarliest of VP / Payment / Title Transfer"]
+    TAX --> OBL["Obligations:\n• Charge Output Tax\n• Issue Tax Invoice\n• Remit to RMC"]
+    style EX fill:#22c55e,color:#fff
+    style TAX fill:#f59e0b,color:#000
+    style NOCHARGE fill:#94a3b8,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 9  –  PERSONAL REPRESENTATIVES                 -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s9" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">9.0 &nbsp;Authority of Personal Representatives</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">9.1 Executor vs Administrator</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>Executor</strong> = appointed by deceased in a Will. <strong>Administrator</strong> = appointed by court when no Will exists. Both governed by Probate &amp; Administration Act 1959.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Executor (Will) vs Administrator (Court). Estate vests in PR from DATE OF DEATH (S.60(1)&(2) PAA).</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">9.2 Disposal Powers</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>S.60(3) PAA:</strong> Executor CAN dispose property <strong>WITHOUT court order</strong> — authority derives from the Will.<br><strong>S.60(4) PAA:</strong> Administrator <strong>CANNOT</strong> dispose without obtaining a <strong>court order</strong>.</p>
+<div class="risk-box rounded-lg p-3 mt-3 text-sm"><strong>⚠️ CRITICAL:</strong> S.60(6) PAA — Any disposition is <strong>VOID</strong> if a person with interest in the property has not consented.</div>
+</div>
+</div>
+
+<div>
+<h3 class="font-bold text-slate-800 mb-2">9.3 Registration Requirements</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>S.346(1) NLC:</strong> PR must apply to Registrar to register name on land title (produce Grant of Probate / Letter of Administration).<br><strong>S.346(2) NLC:</strong> PR <strong>CANNOT execute</strong> any dealing until name is registered. S.152A Companies Act 1965 requires company resolution for PR registration.</p>
+</div>
+
+<!-- Summary Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-sm border border-slate-200 rounded-lg">
+<thead class="bg-slate-800 text-white"><tr><th class="px-3 py-2 text-left">Aspect</th><th class="px-3 py-2 text-left">Executor</th><th class="px-3 py-2 text-left">Administrator</th></tr></thead>
+<tbody class="divide-y divide-slate-200">
+<tr class="bg-white"><td class="px-3 py-2 font-medium">Appointed by</td><td class="px-3 py-2">Deceased (in Will)</td><td class="px-3 py-2">Court (no Will)</td></tr>
+<tr class="bg-slate-50"><td class="px-3 py-2 font-medium">Can dispose property?</td><td class="px-3 py-2 text-green-700 font-semibold">YES (S.60(3) PAA)</td><td class="px-3 py-2 text-red-700 font-semibold">NO (S.60(4) PAA)</td></tr>
+<tr class="bg-white"><td class="px-3 py-2 font-medium">Need court order to sell?</td><td class="px-3 py-2 text-green-700">NO</td><td class="px-3 py-2 text-red-700 font-semibold">YES</td></tr>
+<tr class="bg-slate-50"><td class="px-3 py-2 font-medium">Registration required?</td><td class="px-3 py-2">S.346(1) NLC</td><td class="px-3 py-2">S.346(1) NLC</td></tr>
+<tr class="bg-white"><td class="px-3 py-2 font-medium">Can execute before registration?</td><td class="px-3 py-2 text-red-700">NO (S.346(2))</td><td class="px-3 py-2 text-red-700">NO (S.346(2))</td></tr>
+</tbody>
+</table>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Executor vs Administrator Powers</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    DEATH["Death of\nProperty Owner"] --> WILL{"Will Exists?"}
+    WILL -- Yes --> EX["EXECUTOR\n(Appointed by Will)"]
+    WILL -- No --> AD["ADMINISTRATOR\n(Appointed by Court)"]
+    EX --> GP["Obtain Grant\nof Probate"]
+    AD --> LA["Obtain Letter\nof Administration"]
+    GP --> REG["Register Name\non Title\n(S.346(1) NLC)"]
+    LA --> REG
+    REG --> EX_DISP["Executor: CAN Dispose\nWITHOUT Court Order\n(S.60(3) PAA)"]
+    REG --> AD_DISP["Administrator: CANNOT\nDispose WITHOUT\nCourt Order (S.60(4) PAA)"]
+    AD_DISP --> COURT["Apply to Court\nfor Order to Sell"]
+    EX_DISP --> TRANSFER["Execute Transfer\n& Register"]
+    COURT --> TRANSFER
+    style EX fill:#22c55e,color:#fff
+    style AD fill:#f59e0b,color:#000
+    style AD_DISP fill:#ef4444,color:#fff
+    style EX_DISP fill:#22c55e,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 10  –  NON-CITIZEN PURCHASERS                  -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s10" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">10.0 &nbsp;Non-Citizen Purchasers &amp; Foreign Investment</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">10.1 Definitions (S.433A NLC)</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>Non-citizen:</strong> individual not a citizen of Malaysia.<br><strong>Foreign company:</strong> (a) company incorporated outside Malaysia, OR (b) company incorporated in Malaysia with <strong>≥50% voting shares</strong> held by non-citizens / foreign entities.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Foreign company = ≥50% voting shares held by non-citizens.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">10.2 State Authority Approval (S.433E NLC)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Non-citizens &amp; foreign companies must submit <strong>written application</strong> to State Authority. Approval may include specific terms, conditions &amp; <strong>levy fees</strong> per National Land Council directions.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Prior written approval from State Authority is MANDATORY.</div>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">10.3 Minimum Price Thresholds</h3>
+<p class="text-sm text-slate-700 leading-relaxed">General baseline: <strong>RM1,000,000</strong> per unit. Some states higher (e.g., Penang/Selangor: RM3,000,000 for certain landed properties). Agricultural land for commercial-scale/agro-tourism/export may be permitted.</p>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">10.4 Prohibited Properties</h3>
+<div class="risk-box rounded-lg p-3 text-sm"><strong>⚠️ CANNOT ACQUIRE:</strong><br>• Properties below RM1,000,000<br>• Low/low-medium cost housing<br>• Malay Reserved Land<br>• Bumiputera-allocated properties</div>
+</div>
+</div>
+
+<div>
+<h3 class="font-bold text-slate-800 mb-2">10.5 Effect of Non-Compliance (S.433C NLC)</h3>
+<div class="risk-box rounded-lg p-3 text-sm"><strong>⚠️ CRITICAL:</strong> Any disposal/dealing in contravention is <strong>NULL and VOID</strong>.</div>
+</div>
+
+<div>
+<h3 class="font-bold text-slate-800 mb-2">10.6 MM2H Programme</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Malaysia My Second Home — long-term visa scheme. May enjoy lower minimum price thresholds. Subject to MOTAC guidelines &amp; state variations.</p>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Non-Citizen Acquisition Framework</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    FC["Foreign Purchaser\n(Non-Citizen / Foreign Co.)"] --> CHK{"Property Type\n& Value Check"}
+    CHK --> PROHIB{"Prohibited?"}
+    PROHIB -- "Below RM1m / Low-cost\n/ Malay Reserve\n/ Bumi-allocated" --> NO["❌ CANNOT\nAcquire"]
+    PROHIB -- "Permitted Category\n≥RM1m" --> APP["Apply to\nState Authority\n(S.433E NLC)"]
+    APP --> APPROVE{"Approved?"}
+    APPROVE -- Yes --> LEVY["Pay Levy Fees\n& Comply with\nConditions"]
+    LEVY --> PROCEED["✅ Proceed with\nTransaction"]
+    APPROVE -- No --> NO2["❌ Cannot\nProceed"]
+    FC --> MM2H{"MM2H\nParticipant?"}
+    MM2H -- Yes --> LOWER["May have Lower\nPrice Threshold"]
+    style NO fill:#ef4444,color:#fff
+    style NO2 fill:#ef4444,color:#fff
+    style PROCEED fill:#22c55e,color:#fff
+    style LOWER fill:#f59e0b,color:#000
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 11  –  EPU APPROVAL                            -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s11" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">11.0 &nbsp;EPU Approval Requirements</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">11.1 Three EPU Categories</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>Category 1 (EPU Approval Required):</strong><br>• Direct acquisition ≥RM20m + dilutes Bumiputera/Govt interest<br>• Indirect acquisition (share purchase) changing control of Bumi/Govt company, property >50% of assets &amp; >RM20m</p>
+<p class="text-sm text-slate-700 leading-relaxed mt-2"><strong>Category 2 (Under Other Authorities):</strong><br>• Commercial/Industrial/Agricultural land ≥RM1m<br>• Transfer by love &amp; affection to immediate family</p>
+<p class="text-sm text-slate-700 leading-relaxed mt-2"><strong>Category 3 (Residential by Foreign Interest):</strong><br>• Residential units ≥RM1m — State Authority, NOT EPU</p>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">11.2 Bumiputera Requirements</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Companies requiring EPU approval must have <strong>≥30% Bumiputera interest shareholding</strong>.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> 30% Bumiputera interest is a CRITICAL condition for EPU approval.</div>
+
+<h3 class="font-bold text-slate-800 mb-2 mt-4">11.3 Paid-Up Capital</h3>
+<p class="text-sm text-slate-700 leading-relaxed">• Local company (local interest): ≥RM100,000<br>• Local company (foreign interest): ≥RM250,000</p>
+
+<h3 class="font-bold text-slate-800 mb-2 mt-4">11.4 Direct vs Indirect</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>Direct:</strong> Conditions met BEFORE transfer.<br><strong>Indirect:</strong> Conditions met within <strong>1 year</strong> after EPU approval.</p>
+</div>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — EPU Approval Logic</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    ACQ["Property Acquisition\nby Foreign Interest"] --> VAL{"Value ≥RM20m AND\nDilutes Bumi/Govt?"}
+    VAL -- Yes --> EPU["Requires EPU\n(Ministry of Economy)\nApproval"]
+    EPU --> COND["Conditions:\n• 30% Bumi shareholding\n• Paid-up capital\n  Local: RM100k\n  Foreign: RM250k"]
+    VAL -- No --> VAL2{"Value ≥RM1m?"}
+    VAL2 -- Yes --> STATE["Under State Authority\n(Not EPU)"]
+    VAL2 -- No --> RESTRICT["❌ Foreign Interest\nCANNOT Acquire\n(<RM1m)"]
+    EPU --> DIRECT{"Direct or Indirect?"}
+    DIRECT -- Direct --> BEF["Comply BEFORE\ntransfer"]
+    DIRECT -- Indirect --> AFT["Comply within\n1 YEAR after\nEPU approval"]
+    style EPU fill:#1e3a5f,color:#fff
+    style STATE fill:#f59e0b,color:#000
+    style RESTRICT fill:#ef4444,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 12  –  BANKRUPTCY & WINDING UP                 -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s12" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">12.0 &nbsp;Bankruptcy &amp; Winding Up</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">12.1 Effect on Property (Insolvency Act 1967)</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>S.24(4) &amp; S.50(1):</strong> A creditor who has issued execution against a debtor's property shall NOT retain the benefit against the <strong>DGI</strong> unless execution was completed <strong>before</strong> the receiving order AND before notice of bankruptcy petition.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Execution must be completed BEFORE receiving order AND notice of petition to retain benefit against DGI.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">12.2 Transmission to DGI (S.349 NLC)</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>S.349(1):</strong> DGI (formerly Official Assignee) applies to Registrar for registration of name on land title. Registrar endorses memorial of transmission.<br><strong>S.349(3):</strong> Memorial signed &amp; sealed by Registrar; copy endorsed on issue document of title.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> DGI registration = memorial of transmission endorsed on title.</div>
+</div>
+</div>
+
+<h3 class="font-bold text-slate-800 mb-2">12.3 Key Case Law</h3>
+<div class="grid-content">
+<div class="authority-box rounded-lg p-3 text-sm">
+<strong>⚖️ Re: Kwan Chiew Shen</strong> [1987] 1 CLJ 314<br>Bankrupt's right to enter contracts <strong>stops until discharged</strong>. OA has control over property.
+</div>
+<div class="authority-box rounded-lg p-3 text-sm">
+<strong>⚖️ Hock Hua Bank v Choo Meng</strong> [1999] 5 MLJ 312<br>Charge registered <strong>before</strong> transmission takes <strong>priority</strong> over DGI's interest.
+</div>
+<div class="authority-box rounded-lg p-3 text-sm">
+<strong>⚖️ Pegawai Harta Koh Liang Hee</strong> [2001] 4 MLJ 497<br><strong>Relation back doctrine</strong> (S.47): Bankruptcy deemed to relate back <strong>6 months</strong> before petition. OA can recover fraudulent conveyances.
+</div>
+</div>
+
+<h3 class="font-bold text-slate-800 mb-2 mt-4">12.4 Winding Up — S.223 Companies Act 2016</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Directors must obtain shareholder approval for transactions involving <strong>substantial assets</strong> (exceeding 25% of total assets, net profit, or issued share capital). Non-compliance: imprisonment, fines, or both. Exemptions for receiver/liquidator disposals.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Substantial asset = >25% of company value. Must get shareholder resolution (S.223 CA 2016).</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Bankruptcy &amp; Property</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    BANK["Debtor Declared\nBankrupt"] --> RO["Receiving Order\nIssued"]
+    RO --> DGI["DGI Takes Control\nof Property"]
+    DGI --> REG["DGI Applies to\nRegistrar (S.349(1) NLC)"]
+    REG --> MEM["Memorial of\nTransmission\nEndorsed on Title"]
+    BANK --> RBD["Relation Back Doctrine\n(S.47 — 6 months)"]
+    RBD --> RECOVER["DGI Can Recover\nFraudulent Conveyances"]
+    BANK --> CRED{"Creditor\nExecution?"}
+    CRED --> COMP{"Completed BEFORE\nRO + Notice?"}
+    COMP -- Yes --> KEEP["✅ Creditor\nRetains Benefit"]
+    COMP -- No --> LOSE["❌ Cannot Retain\nAgainst DGI"]
+    style LOSE fill:#ef4444,color:#fff
+    style KEEP fill:#22c55e,color:#fff
+    style DGI fill:#1e3a5f,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 13  –  DRAFTING SPA                            -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s13" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">13.0 &nbsp;Drafting Sale &amp; Purchase Agreements</summary>
+<div class="px-6 py-6 space-y-6">
+
+<h3 class="font-bold text-slate-800 mb-2">13.1 HDA vs Non-HDA Contracts</h3>
+<div class="grid-content">
+<div>
+<p class="text-sm font-semibold text-slate-700">HDA Contracts (Schedules G/H/I/J)</p>
+<p class="text-sm text-slate-600 leading-relaxed">Prescribed forms mandated by HDA 1966 &amp; HDR 1989. Social legislation protecting homebuyers. <strong>Fixed terms</strong> — VP period (24/36 months), standardised LAD, tied to CCC. Housing Controller has NO power to waive provisions.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> HDA = prescribed forms + fixed terms + strong buyer protection. NO tampering allowed.</div>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Non-HDA Contracts</p>
+<p class="text-sm text-slate-600 leading-relaxed">Standard commercial contracts for sub-sales, commercial/industrial properties. <strong>Freely negotiated</strong> terms. Less statutory protection. VP period, payment terms all negotiable. May use CPC instead of CCC.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Non-HDA = negotiated commercial agreements. Flexible but LESS buyer protection.</div>
+</div>
+</div>
+
+<h3 class="font-bold text-slate-800 mb-2 mt-4">13.2 Schedule Forms</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border border-slate-200 rounded-lg">
+<thead class="bg-slate-800 text-white"><tr><th class="px-3 py-2 text-left">Schedule</th><th class="px-3 py-2 text-left">Property Type</th><th class="px-3 py-2 text-left">Development Model</th><th class="px-3 py-2 text-left">Title Type</th></tr></thead>
+<tbody class="divide-y divide-slate-200">
+<tr class="bg-white"><td class="px-3 py-2 font-bold text-amber-700">G</td><td class="px-3 py-2">Landed Residential</td><td class="px-3 py-2">Sell-Then-Build (STB)</td><td class="px-3 py-2">Individual Title</td></tr>
+<tr class="bg-slate-50"><td class="px-3 py-2 font-bold text-amber-700">H</td><td class="px-3 py-2">Strata Residential</td><td class="px-3 py-2">Sell-Then-Build (STB)</td><td class="px-3 py-2">Strata Title</td></tr>
+<tr class="bg-white"><td class="px-3 py-2 font-bold text-amber-700">I</td><td class="px-3 py-2">Landed Residential</td><td class="px-3 py-2">Build-Then-Sell (BTS)</td><td class="px-3 py-2">Individual Title</td></tr>
+<tr class="bg-slate-50"><td class="px-3 py-2 font-bold text-amber-700">J</td><td class="px-3 py-2">Strata Residential</td><td class="px-3 py-2">Build-Then-Sell (BTS)</td><td class="px-3 py-2">Strata (10:90 concept)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="font-bold text-slate-800 mb-2 mt-4">13.3 Deposit &amp; Payment Terms</h3>
+<div class="grid-content">
+<div>
+<p class="text-sm font-semibold text-slate-700">HDA Deposits</p>
+<p class="text-sm text-slate-600">Standardised 10%. LAD calculation starts from <strong>booking fee payment date</strong> (not SPA date). Balance: progressive payments tied to construction milestones (architect's certificate).</p>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Non-HDA Deposits</p>
+<p class="text-sm text-slate-600">Negotiable — typically 10% (3% earnest + 7% on SPA). Balance usually within <strong>90 days + 30-day extension</strong> (with interest). Forfeiture on buyer default; refund on seller default.</p>
+</div>
+</div>
+
+<h3 class="font-bold text-slate-800 mb-2 mt-4">13.4 Key Case Law</h3>
+<div class="grid-content">
+<div class="authority-box rounded-lg p-3 text-sm">
+<strong>⚖️ Law v Jones</strong> [1973] 2 All ER 437<br>"Subject to contract" does NOT automatically negate an existing binding agreement if parties intended to be bound.
+</div>
+<div class="authority-box rounded-lg p-3 text-sm">
+<strong>⚖️ Ayer Hitam Tin Dredging v YC Chin</strong> [1994] 2 MLJ 754<br>An "agreement to agree" on essential terms is NOT a binding contract. All essential terms must be certain.
+</div>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — HDA vs Non-HDA Logic</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    SPA["Sale & Purchase\nAgreement"] --> TYPE{"Property Type?"}
+    TYPE -- "New Development\n(Developer Sale)" --> HDA["HDA Contract"]
+    TYPE -- "Sub-Sale /\nCommercial / Industrial" --> NHDA["Non-HDA Contract"]
+    HDA --> FORM{"Landed or\nStrata?"}
+    FORM -- Landed STB --> G["Schedule G"]
+    FORM -- Strata STB --> H["Schedule H"]
+    FORM -- Landed BTS --> I["Schedule I"]
+    FORM -- Strata BTS --> J["Schedule J"]
+    HDA --> FIXED["FIXED Terms:\n• VP: 24/36 months\n• 10% deposit\n• Progressive payments\n• Standardised LAD"]
+    NHDA --> NEG["NEGOTIATED Terms:\n• VP: as agreed\n• 3%+7% deposit\n• 90+30 day balance\n• Flexible terms"]
+    style HDA fill:#22c55e,color:#fff
+    style NHDA fill:#f59e0b,color:#000
+    style G fill:#1e3a5f,color:#fff
+    style H fill:#1e3a5f,color:#fff
+    style I fill:#1e3a5f,color:#fff
+    style J fill:#1e3a5f,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 14  –  EXECUTION OF DOCUMENTS                  -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s14" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">14.0 &nbsp;Execution of Documents</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">14.1 Who Can Execute (S.210(1) NLC)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Four categories: (1) Registered proprietors &amp; interest holders, (2) Persons under Power of Attorney, (3) Persons under written law (e.g., OA), (4) Persons under court order.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Only persons specifically empowered by law may execute instruments of dealing.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">14.2 Execution by Natural Persons (S.210(2))</h3>
+<p class="text-sm text-slate-700 leading-relaxed">By <strong>signature or thumbprint</strong>. Appliccable to individual proprietors, trustees, public officers, attorneys. Thumbprints require proper attestation.</p>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">14.3 Corporate Execution (S.210(3))</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Must comply with company constitution. Requires <strong>common seal + signatures of two authorised officers</strong>. S.223 CA 2016: substantial assets (>25% value) require shareholder resolution.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Corporate: common seal + 2 authorised officers. Substantial assets (>25%) need shareholder resolution.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">14.4 Attestation (S.211 NLC)</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>Authorised persons:</strong> Magistrate, State Director, Registrar, Land Administrator, Advocate &amp; Solicitor, Notary Public.<br><strong>Outside Malaysia:</strong> Per Fifth Schedule NLC.<br><strong>Malay Reserve Land:</strong> Only Land Administrator may attest.<br>Must follow <strong>Form 13B</strong> strictly with signature &amp; seal.</p>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">14.5 S.64 Contracts Act 1950</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Promisee may <strong>dispense with, remit, or extend</strong> time for performance, or accept alternative satisfaction. Discharges original obligation.</p>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">14.6 S.66 Contracts Act 1950</h3>
+<p class="text-sm text-slate-700 leading-relaxed">Benefits received under <strong>void agreements</strong> or contracts becoming void must be <strong>restored or compensated</strong>. Prevents unjust enrichment.</p>
+</div>
+</div>
+
+<div class="risk-box rounded-lg p-3 text-sm">
+<strong>⚠️ Albert Chew Case — Professional Misconduct:</strong> Falsifying attestation (e.g., attesting without signatory's presence) constitutes professional misconduct. Leads to disciplinary action, invalidation of instruments, and civil liability.
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Execution &amp; Attestation</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    INST["Instrument of\nDealing"] --> WHO{"Who is\nExecuting?"}
+    WHO -- "Natural Person\n(S.210(2))" --> SIG["Signature or\nThumbprint"]
+    SIG --> ATT["Attestation Required\n(S.211 NLC)"]
+    ATT --> ATTBY["Authorised Persons:\n• Magistrate\n• Registrar\n• Land Admin\n• A&S / Notary"]
+    ATTBY --> FORM["Must use\nForm 13B\n+ Signature & Seal"]
+    WHO -- "Corporation\n(S.210(3))" --> CORP["Common Seal\n+ 2 Authorised Officers"]
+    CORP --> SUB{"Substantial Asset\n(>25% value)?"}
+    SUB -- Yes --> RES["Shareholder Resolution\nRequired (S.223 CA)"]
+    SUB -- No --> PROC["Proceed with\nExecution"]
+    WHO -- "Malay Reserve\nLand" --> LA["ONLY Land\nAdministrator\nMay Attest"]
+    style ATT fill:#f59e0b,color:#000
+    style LA fill:#ef4444,color:#fff
+    style RES fill:#1e3a5f,color:#fff
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 15  –  REGISTRATION & POST-COMPLETION          -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s15" class="section-card bg-white shadow-sm">
+<summary class="px-6 py-5 bg-white hover:bg-slate-50 font-bold text-lg text-slate-900">15.0 &nbsp;Registration &amp; Post-Completion</summary>
+<div class="px-6 py-6 space-y-6">
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">15.1 S.206(1) NLC — Mandatory Registration</h3>
+<p class="text-sm text-slate-700 leading-relaxed">All dealings must be effected by proper instrument and <strong>duly registered</strong>. No instrument operates to transfer title until registered. S.206(3): contractual operation is preserved (equitable interests exist pre-registration).</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> No title transfer until REGISTERED. But S.206(3) preserves contractual/equitable rights.</div>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">15.2 Presentation Requirements</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>S.293(1):</strong> Must accompany instrument with: (a) registration fee, (b) issue document of title / duplicate lease, (c) any other required documents.<br><strong>S.294:</strong> Instrument must be formally correct. S.298: Registrar rejects if unfit, but not for mere formal defects or clerical errors.</p>
+</div>
+</div>
+
+<div class="grid-content">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">15.3 Stamp Duty Exemptions</h3>
+<p class="text-sm text-slate-700 leading-relaxed">• <strong>First-time homebuyer:</strong> Full exemption on transfer &amp; loan for property ≤RM500,000<br>• <strong>Love &amp; affection:</strong> 100% on first RM1m (spouse, parents, children)<br>• <strong>Associated companies:</strong> S.15A Stamp Act 1949<br>• Unstamped instruments are <strong>inadmissible</strong> in court</p>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 mb-2">15.4 CKHT/RPGT Forms</h3>
+<p class="text-sm text-slate-700 leading-relaxed">• <strong>CKHT 1A:</strong> Disposer's return (individuals)<br>• <strong>CKHT 2A:</strong> Acquirer's notification + 3% retention to IRBM<br>• Deadline: <strong>60 days</strong> from date of disposal<br>• CKHT 502 via e-CKHT mandatory for some taxpayers</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> CKHT forms due within 60 days. Buyer retains 3% for IRBM.</div>
+</div>
+</div>
+
+<div>
+<h3 class="font-bold text-slate-800 mb-2">15.5 S.160 Local Government Act 1976</h3>
+<p class="text-sm text-slate-700 leading-relaxed">No transfer can be registered until <strong>all outstanding rates</strong> to local authority are paid and a <strong>certificate of clearance</strong> is obtained.</p>
+<div class="memorize-box rounded-lg p-3 mt-3 text-sm"><strong>📌 MEMORIZE:</strong> Certificate of clearance from local authority = prerequisite for registration.</div>
+</div>
+
+<div>
+<h3 class="font-bold text-slate-800 mb-2">15.6 Post-Completion Checklist</h3>
+<div class="grid-content">
+<div class="bg-slate-50 rounded-lg p-4 text-sm">
+<p class="font-semibold text-slate-800 mb-2">Post-Completion Duties:</p>
+<ol class="list-decimal list-inside space-y-1 text-slate-700">
+<li>Register transfer (Form 14A) &amp; charge at Land Office</li>
+<li>Pay stamp duty on transfer &amp; loan</li>
+<li>File CKHT forms with IRBM (within 60 days)</li>
+<li>Notify local authority of ownership change</li>
+<li>Deliver title to new owner or financing bank</li>
+<li>Change name with local authority (Form I, 3 months — S.160)</li>
+<li>Change name with management corporation (strata)</li>
+</ol>
+</div>
+<div class="authority-box rounded-lg p-3 text-sm">
+<strong>⚖️ Md Kamis bin Jaafar v Ismail bin Abdullah</strong> [1995] 2 CLJ 238<br>Agreement to transfer land is <strong>INVALID</strong> if the transferor is NOT the registered proprietor. Reinforces Torrens system sanctity.
+</div>
+</div>
+</div>
+
+<details class="border border-amber-200 rounded-lg mt-4">
+<summary class="px-5 py-3 bg-amber-50 font-semibold text-amber-800 rounded-t-lg text-sm">📊 Visual Summary — Registration &amp; Post-Completion Flow</summary>
+<div class="p-5 mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    COMP["Transaction\nCompleted"] --> STAMP["Pay Stamp Duty\n(Exemptions may apply)"]
+    STAMP --> PRESENT["Present Instrument\nto Land Office\n(S.293(1) NLC)"]
+    PRESENT --> DOCS["Required:\n• Registration Fee\n• Issue Doc of Title\n• Other Documents"]
+    DOCS --> FIT{"Fit for\nRegistration?\n(S.294 NLC)"}
+    FIT -- Yes --> REG["✅ REGISTERED\nTitle Transfers\n(S.206(1) NLC)"]
+    FIT -- No --> REJECT["❌ Rejected\n(unless mere\nclerical error)"]
+    COMP --> CKHT["File CKHT Forms\nwithin 60 days"]
+    COMP --> RATES["Obtain Rate\nClearance\n(S.160 LGA)"]
+    REG --> POST["Post-Completion:\n• Deliver title\n• Change name (3 mths)\n• Notify local authority"]
+    style REG fill:#22c55e,color:#fff
+    style REJECT fill:#ef4444,color:#fff
+    style CKHT fill:#f59e0b,color:#000
+</pre>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 16  –  MASTER SUMMARIES                        -->
+<!-- ════════════════════════════════════════════════════════ -->
+<details id="s16" class="section-card bg-white shadow-sm border-2 border-amber-300">
+<summary class="px-6 py-5 bg-gradient-to-r from-amber-50 to-white hover:from-amber-100 font-bold text-lg text-amber-900">16.0 &nbsp;⭐ Master Summaries — Complete SPA Lifecycle</summary>
+<div class="px-6 py-6 space-y-6">
+
+<h3 class="font-bold text-slate-800 mb-2">Complete SPA Lifecycle: Pre-Contract to Registration</h3>
+<p class="text-sm text-slate-600 mb-4">This master flowchart maps the entire conveyancing journey — from initial client instructions through to post-completion registration.</p>
+
+<div class="mermaid-wrapper">
+<pre class="mermaid">
+flowchart TD
+    subgraph PHASE1["PHASE 1: PRE-CONTRACT"]
+        A1["Client Instructs\nSolicitor"] --> A2["Take Particulars\n& Property Details"]
+        A2 --> A3{"Check\nRestrictions"}
+        A3 --> A3a["Foreigner?\n(S.433A NLC\n≥RM1m)"]
+        A3 --> A3b["Bankrupt?\n(Insolvency Act)"]
+        A3 --> A3c["HDA or\nNon-HDA?"]
+        A3a --> A4["State Authority\nApproval Required"]
+        A3b --> A4b["Cannot Proceed\nif Bankrupt"]
+        A3c --> A5["Advise on\nLoan Arrangements"]
+    end
+    subgraph PHASE2["PHASE 2: CONTRACT STAGE"]
+        B1["Prepare / Review\nSPA"] --> B1a{"HDA\nProperty?"}
+        B1a -- Yes --> B2a["Use Schedule\nG/H/I/J"]
+        B1a -- No --> B2b["Draft Commercial\nSPA"]
+        B2a --> B3["Execute SPA\n(S.210 NLC)"]
+        B2b --> B3
+        B3 --> B4["Pay 10% Deposit\nto Stakeholder"]
+        B4 --> B5["Lodge Private\nCaveat"]
+        B5 --> B6["Apply for\nBank Loan"]
+        B6 --> B7["Conduct Title\n& Bankruptcy Searches"]
+        B7 --> B8["Vendor:\nDischarge Charge\nPrepare Undertaking"]
+    end
+    subgraph PHASE3["PHASE 3: COMPLETION"]
+        C1["2nd Title Search\nBefore Payment"]
+        C1 --> C2["Pay Balance\n90% Purchase Price"]
+        C2 --> C3["Vendor Executes\nMOT Form 14A"]
+        C3 --> C4["Attestation\n(S.211 NLC\nForm 13B)"]
+        C4 --> C5["Vendor Delivers\nVacant Possession"]
+        C5 --> C6["Adjudicate &\nStamp Instruments\n(Stamp Act 1949)"]
+    end
+    subgraph PHASE4["PHASE 4: POST-COMPLETION"]
+        D1["Present for\nRegistration\n(S.293 NLC)"]
+        D1 --> D2{"Fit for\nRegistration?\n(S.294 NLC)"}
+        D2 -- Yes --> D3["✅ REGISTERED\n(S.206(1) NLC)\nTitle Transfers"]
+        D2 -- No --> D4["❌ Rejected\nRectify & Resubmit"]
+        D3 --> D5["File CKHT Forms\n(60 days)"]
+        D5 --> D6["Obtain Rate\nClearance\n(S.160 LGA)"]
+        D6 --> D7["Change Name at\nLocal Authority\n(3 months)"]
+        D7 --> D8["Deliver Title to\nOwner / Bank"]
+    end
+    PHASE1 --> PHASE2 --> PHASE3 --> PHASE4
+    style PHASE1 fill:#dbeafe,color:#1e3a5f
+    style PHASE2 fill:#fef3c7,color:#92400e
+    style PHASE3 fill:#d1fae5,color:#065f46
+    style PHASE4 fill:#ede9fe,color:#5b21b6
+    style D3 fill:#22c55e,color:#fff
+    style D4 fill:#ef4444,color:#fff
+    style A4b fill:#ef4444,color:#fff
+</pre>
+</div>
+
+<h3 class="font-bold text-slate-800 mb-3 mt-8">Quick-Reference Summary: All 15 Sections</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-xs border border-slate-200 rounded-lg">
+<thead class="bg-slate-800 text-white"><tr><th class="px-2 py-2 text-left">§</th><th class="px-2 py-2 text-left">Topic</th><th class="px-2 py-2 text-left">Key Authority</th><th class="px-2 py-2 text-left">Must-Remember Point</th></tr></thead>
+<tbody class="divide-y divide-slate-200">
+<tr class="bg-white"><td class="px-2 py-2 font-bold">1.0</td><td class="px-2 py-2">Duty of Care</td><td class="px-2 py-2">Swamy; Caparo; Pushpaleela</td><td class="px-2 py-2">Three-fold test; duty limited to client</td></tr>
+<tr class="bg-slate-50"><td class="px-2 py-2 font-bold">2.0</td><td class="px-2 py-2">Limitations</td><td class="px-2 py-2">S.84 LPA; Order 7(1) SRO</td><td class="px-2 py-2">Cannot act for both parties</td></tr>
+<tr class="bg-white"><td class="px-2 py-2 font-bold">3.0</td><td class="px-2 py-2">Bar Council</td><td class="px-2 py-2">Rule 16/17; Kamarulzaman</td><td class="px-2 py-2">No extra SPA fees; double bona fide</td></tr>
+<tr class="bg-slate-50"><td class="px-2 py-2 font-bold">4.0</td><td class="px-2 py-2">AMLA</td><td class="px-2 py-2">S.14(1); S.15 AMLA 2001</td><td class="px-2 py-2">Report to BNM; no tipping-off</td></tr>
+<tr class="bg-white"><td class="px-2 py-2 font-bold">5.0</td><td class="px-2 py-2">Stakeholder</td><td class="px-2 py-2">Rule 14.10; Lai Kee Peng</td><td class="px-2 py-2">Stakeholder = trustee; strict terms</td></tr>
+<tr class="bg-slate-50"><td class="px-2 py-2 font-bold">6.0</td><td class="px-2 py-2">Fraud</td><td class="px-2 py-2">Yonge v Toynbee; G Balan</td><td class="px-2 py-2">Warranty of authority = strict liability</td></tr>
+<tr class="bg-white"><td class="px-2 py-2 font-bold">7.0</td><td class="px-2 py-2">SPA Process</td><td class="px-2 py-2">S.21 NLC; S.160 LGA</td><td class="px-2 py-2">10% deposit; 90% balance; searches</td></tr>
+<tr class="bg-slate-50"><td class="px-2 py-2 font-bold">8.0</td><td class="px-2 py-2">GST</td><td class="px-2 py-2">S.9(2) GST Act 2014</td><td class="px-2 py-2">Residential exempt; commercial 6%</td></tr>
+<tr class="bg-white"><td class="px-2 py-2 font-bold">9.0</td><td class="px-2 py-2">Personal Rep.</td><td class="px-2 py-2">S.60 PAA; S.346 NLC</td><td class="px-2 py-2">Executor can dispose; admin can't</td></tr>
+<tr class="bg-slate-50"><td class="px-2 py-2 font-bold">10.0</td><td class="px-2 py-2">Non-Citizen</td><td class="px-2 py-2">S.433A-E NLC; EPU</td><td class="px-2 py-2">≥RM1m; State approval; null if void</td></tr>
+<tr class="bg-white"><td class="px-2 py-2 font-bold">11.0</td><td class="px-2 py-2">EPU</td><td class="px-2 py-2">EPU Guidelines 2022</td><td class="px-2 py-2">≥RM20m + Bumi dilution = EPU</td></tr>
+<tr class="bg-slate-50"><td class="px-2 py-2 font-bold">12.0</td><td class="px-2 py-2">Bankruptcy</td><td class="px-2 py-2">S.50(1) Ins. Act; S.349 NLC</td><td class="px-2 py-2">DGI controls; relation back 6 months</td></tr>
+<tr class="bg-white"><td class="px-2 py-2 font-bold">13.0</td><td class="px-2 py-2">Drafting SPA</td><td class="px-2 py-2">HDA 1966; Schedules G/H/I/J</td><td class="px-2 py-2">HDA=fixed; Non-HDA=negotiated</td></tr>
+<tr class="bg-slate-50"><td class="px-2 py-2 font-bold">14.0</td><td class="px-2 py-2">Execution</td><td class="px-2 py-2">S.210-211 NLC; Form 13B</td><td class="px-2 py-2">Attestation by authorised person</td></tr>
+<tr class="bg-white"><td class="px-2 py-2 font-bold">15.0</td><td class="px-2 py-2">Registration</td><td class="px-2 py-2">S.206(1) NLC; S.293-294 NLC</td><td class="px-2 py-2">No title until registered; CKHT 60 days</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</details>
+
+    </div><!-- /max-w-7xl -->
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 text-xs mt-12">
+        <p>Malaysian Conveyancing Practice — Revision App &copy; 2026</p>
+        <p class="mt-1 text-slate-500">Prepared for Law Finals Revision. All authorities cited are for educational purposes.</p>
+    </footer>
+
+</main>
+
+<!-- Mermaid Init -->
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+            primaryColor: '#dbeafe',
+            primaryTextColor: '#1e293b',
+            primaryBorderColor: '#94a3b8',
+            lineColor: '#64748b',
+            secondaryColor: '#fef3c7',
+            tertiaryColor: '#f0fdf4',
+            fontSize: '13px',
+            fontFamily: 'Segoe UI, system-ui, sans-serif'
+        },
+        flowchart: {
+            htmlLabels: true,
+            curve: 'basis',
+            useMaxWidth: true,
+            padding: 15
+        },
+        securityLevel: 'loose'
+    });
+</script>
+
+</body>
+</html>
